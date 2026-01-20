@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkpoint 2 JS</title>
+</head>
+<body>
+    <script>
+        //String function 
+        //1..Reverse String
+        function reverse_str(str) {
+            let revesred = "";
+            for (let i=str.length-1; i>=0;i--)
+        {
+            revesred += str[i];
+        }
+            return revesred;
+        }
+        console.log(reverse_str("hello world"))
+        //2..Count characters 
+        function countChar(str) {
+            let count = 0;
+            for (let i=0;i<str.length;i++) {
+                count = count+1;
+            }
+            return count;
+        }
+        console.log(countChar("hello world"))
+        //3..Capitalize word
+        function capitalizeWords(sentence) {
+            let result = "";
+            let capitalize = true;
+            for (var i = 0; i < sentence.length; i++) {
+            if (capitalize) {
+            result += sentence[i].toUpperCase();
+            capitalize = false;} else{ result += sentence[i];}
+        if (sentence[i] === " ") {
+            capitalize = true;}}
+        return result;}
+        console.log(capitalizeWords("hello world"))
+        //Array function 
+        //1.. Find max and min
+        function findmax_min(arr) {
+            let min = arr[0];
+            let max = arr[0];
+            for (let i=1; i<arr.length; i++){
+                if (arr[i] < min ) {
+                    min = arr[i];
+                }
+                if (arr[i] > max) {max = arr[i];}
+            }
+            return {min , max} ;
+        }
+        console.log (findmax_min([3,2,8,10])); 
+        //2.. SUM of Array
+        function Sum(arr) {
+            let S = 0;
+            for (let i = 0; i < arr.length; i++) {
+                S += arr[i];  
+            }
+            return S;
+        }
+        console.log(Sum([3,5,80,1]));
+        //3..Filter Array
+        function filter(arr,condition) {
+            const R = [];
+            for (let i = 0; i < arr.length; i++) {
+                if (condition(arr[i])){
+                    R.push(arr[i]);
+                }
+            }
+            return R;
+        }
+        console.log(filter([1,2,5,6,8,3],num => num % 2 ===0));
+        //Mathematical Functions
+        //1..Factorial function:
+        function Factorial (number) {
+            if(number < 0) {return null;}
+            let n = 1;
+            for (let i = 1; i <= number; i++) {
+                n = n * i; 
+            }
+            return n;
+        }
+        console.log(Factorial(-3));
+        console.log(Factorial(8));
+        //2..Prime Number Check
+        function Prime (Numb) {
+            if(Numb <= 1){ return false}
+            for (let i = 2; i < Numb; i++) {
+                if (Numb % i === 0) {
+                    return false;
+                }
+            }
+            return true;
+        }
+        console.log(Prime(5));
+        console.log(Prime(6));
+        //3..Fibonacci Sequence
+        function Fibonacci(X) {
+            let thearr =[];
+            let First = 0;
+            let Second = 1;
+            for (let i = 0; i < X; i++) {
+                thearr.push(First);
+                let Next = First + Second;
+                First = Second;
+                Second = Next;
+            }
+            return thearr;
+        }
+        console.log(Fibonacci(30));
+</script>
+</body>
+</html>
